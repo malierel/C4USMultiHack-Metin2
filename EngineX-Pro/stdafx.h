@@ -56,7 +56,7 @@ using namespace std;
 
 NTSTATUS SYSCALL(DWORD syscall_id, DWORD parameterCount, ...)
 {//not for plebs :)
-	
+	return 0;
 }
 
 enum ServerName
