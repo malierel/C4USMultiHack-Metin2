@@ -1,3 +1,46 @@
+# C4USMultiHack-Metin2 (build-fix fork)
+
+Fork of [KoMaR1911/C4USMultiHack-Metin2](https://github.com/KoMaR1911/C4USMultiHack-Metin2)
+with fixes that let the `Release | Win32` configuration compile.
+
+**Status:** compiles; not tested in game. Game addresses date from June 2021
+and are not expected to match current clients.
+
+## Changes in this fork
+- `stdafx.h`: the `SYSCALL` stub now returns a value
+- `Globals.h`: removed three undefined `null` offsets (`METINPL`)
+
+These only fix compilation. The three `METINPL` addresses are still unknown.
+
+## Requirements
+- Visual Studio 2019 or Build Tools 2019 (C++ tools, v142, x86)
+- Windows 10/11 SDK (built with 10.0.26100.0)
+- DirectX 8 SDK: headers in `C:\DXSDK\include`, x86 libs in `C:\DXSDK\lib`
+
+Boost is not required. Python 2.7, Detours, PolyHook2 and VMProtect SDK
+build files are already included.
+
+## Build
+Run in PowerShell from the repository root (Build Tools path shown):
+
+```powershell
+& "${env:ProgramFiles(x86)}\Microsoft Visual Studio\2019\BuildTools\MSBuild\Current\Bin\MSBuild.exe" EngineX-Pro.sln /p:Configuration=Release /p:Platform=Win32 /p:WindowsTargetPlatformVersion=10.0.26100.0 /p:PostBuildEventUseInBuild=false
+```
+
+Output: `Release\EngineX-Kevra.dll`
+
+## Troubleshooting
+| Problem | Cause |
+|---|---|
+| `d3d8.h` not found | The DirectX 8 SDK is not in `C:\DXSDK` |
+| `Protect.bat` not found | Not in the repo; `PostBuildEventUseInBuild=false` skips it |
+| `VMProtectSDK32.dll` missing | Runtime dependency, not included; ships with VMProtect |
+| `LNK4006` / `LNK4088` warnings | Caused by the project's own `/FORCE:MULTIPLE` setting |
+
+---
+
+## Original README
+
 # C4USMultiHackMetin2-C4US.PL
 
 Self leaked
